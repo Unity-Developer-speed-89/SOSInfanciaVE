@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@layer base {
+  :root {
+    --color-urgencia: #c0392b;
+    --color-esperanza: #1a6b4a;
+    --color-tierra: #2c1810;
+    --color-arena: #f5f0e8;
+    --color-cielo: #4a90d9;
+    --color-sombra: #8b7355;
+    --color-naranja-nino: #e67e22;
+    --text-hero: clamp(2.5rem, 6vw, 4.5rem);
+    --text-section: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-tierra);
+    background-color: var(--color-arena);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+  }
+}
+
+@theme inline {
+  --color-urgencia: #c0392b;
+  --color-esperanza: #1a6b4a;
+  --color-tierra: #2c1810;
+  --color-arena: #f5f0e8;
+  --color-cielo: #4a90d9;
+  --color-sombra: #8b7355;
+  --color-naranja-nino: #e67e22;
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-family-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-family-body: var(--font-body), system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-hero {
+    font-size: var(--text-hero);
+    line-height: 1.1;
+  }
+
+  .text-section {
+    font-size: var(--text-section);
+    line-height: 1.25;
+  }
+
+  .accent-line-urgencia {
+    border-left: 2px solid var(--color-urgencia);
+  }
+
+  .accent-line-esperanza {
+    border-left: 2px solid var(--color-esperanza);
+  }
+
+  .accent-line-cielo {
+    border-left: 2px solid var(--color-cielo);
+  }
+
+  .btn-touch {
+    min-height: 3rem;
+  }
+
+  .maplibregl-ctrl-attrib {
+    font-size: 10px !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes bounce-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-pulse-soft,
+  .animate-bounce-soft {
+    animation: none;
+  }
+}
