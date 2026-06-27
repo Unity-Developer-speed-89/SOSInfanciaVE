@@ -11,7 +11,7 @@ export default function BuscarRoute() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-14 text-center text-sombra">
+        <div className="mx-auto max-w-7xl px-4 py-14 text-center text-text-secondary">
           Cargando búsqueda...
         </div>
       }

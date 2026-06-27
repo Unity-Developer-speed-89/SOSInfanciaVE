@@ -1,23 +1,62 @@
 export type CaseStatus = "buscado" | "encontrado" | "reunificado";
-
 export type CaseGender = "niño" | "niña" | "no_especificado";
+export type AppMode = "adult" | "child";
 
-export type HealthStatus = "bien" | "herido_leve" | "atencion_urgente";
+export type Estatura = "muy_pequeno" | "pequeno" | "mediano" | "alto";
+export type Complexion = "delgado" | "normal" | "robusto";
+export type CabelloColor =
+  | "negro"
+  | "castano"
+  | "rubio"
+  | "rojizo"
+  | "canoso"
+  | "otro";
+export type CabelloLargo = "muy_corto" | "corto" | "mediano" | "largo";
+export type HablaNivel = "bien" | "poco" | "no_habla";
+
+export interface PhysicalDescription {
+  edad: number;
+  genero: CaseGender;
+  estatura: Estatura;
+  complexion: Complexion;
+  tonoPiel: 1 | 2 | 3 | 4 | 5;
+  cabelloColor: CabelloColor;
+  cabelloLargo: CabelloLargo;
+  ropaSupTipo?: string;
+  ropaSupColor?: string;
+  ropaInfTipo?: string;
+  ropaInfColor?: string;
+  calzadoTipo?: string;
+  calzadoColor?: string;
+  senasParticulares?: string;
+  habla?: HablaNivel;
+  mencionaNombre?: string;
+}
+
+// PROTECCIÓN INFANTIL: La foto facial solo existe bajo validación estricta
+// y acceso restringido a coordinadores.
+export interface PhotoValidation {
+  hasPhoto: boolean;
+  photoConfirmedByReporter: boolean;
+  photoRestrictedToCoordinators: true;
+  uploadedAt?: Date;
+}
 
 export interface Case {
   id: string;
   nombre: string;
-  edad: number;
-  sexo: CaseGender;
-  zona: string;
-  descripcion: string;
-  fotoUrl?: string;
   estado: CaseStatus;
+  zona: string;
+  descripcionFisica: PhysicalDescription;
   fechaReporte: Date;
+  reportadoPor: string;
+  telefonoContacto: string;
+  verificado: boolean;
   lat?: number;
   lng?: number;
-  saludEstado?: HealthStatus;
-  ropa?: string;
+  photoValidation?: PhotoValidation;
+  // fotoUrl NUNCA expuesta en API pública.
+  // Solo accesible via /api/cases/[id]/photo con auth de coordinador.
 }
 
 export interface Reporter {
@@ -26,33 +65,25 @@ export interface Reporter {
   relacion: string;
 }
 
-export interface DisappearedReportForm {
-  nombreMenor: string;
-  edad: string;
-  sexo: CaseGender | "";
-  zona: string;
-  lat?: number;
-  lng?: number;
-  descripcion: string;
-  fotoPreview?: string;
-  ropa: string;
-  nombreReportante: string;
-  relacion: string;
-  telefono: string;
+export interface Stats {
+  niosBuscados: number | null;
+  reencuentros: number | null;
+  casosActivos: number | null;
+  tiempoPromedio: string | null;
 }
 
-export interface FoundReportForm {
-  edadAprox: string;
-  sexo: CaseGender | "";
-  descripcion: string;
-  fotoPreview?: string;
-  salud: HealthStatus | "";
+export type QuickReportType = "desaparecido" | "encontrado" | "info";
+
+export interface CaseFilters {
+  nombre: string;
+  edad: string;
   zona: string;
-  lat?: number;
-  lng?: number;
-  nombreReportante: string;
-  telefono: string;
-  estaContigo: "si" | "no" | "";
+  estado: CaseStatus | "";
+  fecha: string;
+  genero?: CaseGender | "";
+  tonoPiel?: number[];
+  cabelloColor?: CabelloColor[];
+  ropaColor?: string[];
 }
 
 export interface ChildHelpForm {
@@ -61,10 +92,12 @@ export interface ChildHelpForm {
   ubicacion: string;
 }
 
-export interface CaseFilters {
-  nombre: string;
-  edad: string;
-  zona: string;
-  estado: CaseStatus | "";
-  fecha: string;
-}
+export const EMPTY_PHYSICAL: PhysicalDescription = {
+  edad: 6,
+  genero: "no_especificado",
+  estatura: "mediano",
+  complexion: "normal",
+  tonoPiel: 3,
+  cabelloColor: "castano",
+  cabelloLargo: "mediano",
+};

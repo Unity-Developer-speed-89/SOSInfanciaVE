@@ -1,26 +1,29 @@
-export function Logo({ className = "", variant = "default" }: { className?: string; variant?: "default" | "light" }) {
-  const textPrimary = variant === "light" ? "text-white" : "text-text-primary";
-  const textAccent = variant === "light" ? "text-urgencia-light" : "text-urgencia";
+import Link from "next/link";
 
+export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <Link href="/" className="flex items-center gap-2">
       <svg
-        width="32"
-        height="32"
-        viewBox="0 0 32 32"
-        fill="none"
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="#DC2626"
         aria-hidden
-        className="shrink-0"
       >
-        <path
-          d="M16 27s-9.5-6.2-9.5-12.4C6.5 10.1 10.6 7 16 7s9.5 3.1 9.5 7.6C25.5 20.8 16 27 16 27z"
-          fill="#C0392B"
-        />
+        <path d="M12 21s-7.5-4.6-10-9.2C.6 8.5 2.3 5 5.6 5c2 0 3.4 1.2 4.4 2.6C11 6.2 12.4 5 14.4 5 17.7 5 19.4 8.5 18 11.8 15.5 16.4 12 21 12 21z" />
       </svg>
-      <span className="leading-tight">
-        <span className={`block text-base font-bold ${textPrimary}`}>SOS Infancia</span>
-        <span className={`block text-xs font-semibold ${textAccent}`}>Venezuela</span>
+      <span className="flex flex-col leading-none">
+        <span
+          className={`text-base font-bold ${
+            light ? "text-white" : "text-text-primary"
+          }`}
+        >
+          SOS Infancia
+        </span>
+        <span className="text-[11px] font-semibold text-red-alert">
+          Venezuela
+        </span>
       </span>
-    </span>
+    </Link>
   );
 }

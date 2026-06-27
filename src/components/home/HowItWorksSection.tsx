@@ -1,69 +1,87 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import {
-  ClipboardList,
+  ClipboardEdit,
   HeartHandshake,
-  Megaphone,
+  Share2,
   ShieldCheck,
 } from "lucide-react";
 
-const steps = [
+const STEPS = [
   {
-    number: "1",
-    title: "Reporta o busca",
-    desc: "Llena un formulario simple con la información que tengas.",
-    icon: ClipboardList,
-    circle: "bg-urgencia-light text-urgencia",
+    icon: ClipboardEdit,
+    title: "Reportas",
+    desc: "Llenas un formulario simple en menos de 30 segundos.",
+    color: "text-blue-trust",
   },
   {
-    number: "2",
-    title: "Verificamos",
-    desc: "Nuestro equipo verifica la información recibida.",
     icon: ShieldCheck,
-    circle: "bg-esperanza-light text-esperanza",
+    title: "Verificamos",
+    desc: "Nuestro equipo confirma la información recibida.",
+    color: "text-amber-warn",
   },
   {
-    number: "3",
-    title: "Compartimos",
-    desc: "Publicamos el caso en nuestra red de ayuda y aliados.",
-    icon: Megaphone,
-    circle: "bg-cielo-light text-cielo",
+    icon: Share2,
+    title: "Difundimos",
+    desc: "El caso llega a toda nuestra red de organizaciones aliadas.",
+    color: "text-blue-mid",
   },
   {
-    number: "4",
-    title: "Reencontramos",
-    desc: "Trabajamos para reunir al niño con su familia.",
     icon: HeartHandshake,
-    circle: "bg-alerta-light text-alerta",
+    title: "Reunimos",
+    desc: "Trabajamos hasta que cada niño vuelva con su familia.",
+    color: "text-green-hope",
   },
 ];
 
 export function HowItWorksSection() {
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="como-funciona" className="scroll-mt-header bg-surface py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-center text-[32px] font-bold text-text-primary">
+    <section id="como-funciona" className="bg-surface-alt py-16">
+      <div className="mx-auto max-w-7xl px-4">
+        <h2 className="text-center font-display text-3xl font-bold text-text-primary">
           ¿Cómo funciona?
         </h2>
-
-        <div className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            className="absolute left-[12.5%] right-[12.5%] top-9 hidden border-t-2 border-dashed border-border lg:block"
-            aria-hidden
-          />
-
-          {steps.map((step) => (
-            <div key={step.number} className="relative text-center">
-              <div
-                className={`relative z-10 mx-auto flex h-[72px] w-[72px] items-center justify-center rounded-full ${step.circle}`}
-              >
-                <step.icon className="h-7 w-7" aria-hidden />
+        <div ref={ref} className="relative mt-12 grid gap-8 md:grid-cols-4">
+          <div className="absolute left-0 right-0 top-6 hidden border-t-2 border-dashed border-blue-light md:block" />
+          {STEPS.map((s, i) => (
+            <div
+              key={s.title}
+              className="relative text-center"
+              style={{
+                opacity: visible ? undefined : 0,
+                animationDelay: `${i * 150}ms`,
+              }}
+            >
+              <div className={visible ? "animate-fade-in-up" : ""}>
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-trust font-display text-lg font-bold text-white">
+                  {i + 1}
+                </div>
+                <s.icon className={`mx-auto mt-3 h-6 w-6 ${s.color}`} aria-hidden />
+                <h3 className="mt-2 text-lg font-semibold text-text-primary">
+                  {s.title}
+                </h3>
+                <p className="mt-1 text-sm text-text-secondary">{s.desc}</p>
               </div>
-              <span className="mt-3 block text-sm font-bold text-text-muted">
-                Paso {step.number}
-              </span>
-              <h3 className="mt-2 text-lg font-semibold text-text-primary">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm text-text-secondary">{step.desc}</p>
             </div>
           ))}
         </div>

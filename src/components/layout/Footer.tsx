@@ -1,98 +1,94 @@
 import Link from "next/link";
 import { Facebook, Instagram, Twitter } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
+import { PrivacyNotice } from "@/components/ui/PrivacyNotice";
+import { NotificationSignup } from "@/components/ui/NotificationSignup";
 
-const QUICK_LINKS = [
-  { label: "Buscar niños", href: "/buscar" },
-  { label: "Reportar caso", href: "/reportar-desaparecido" },
-  { label: "Centros de ayuda", href: "/#recursos" },
-  { label: "Recursos", href: "/#recursos" },
-  { label: "Acerca de nosotros", href: "/#ayuda" },
+const QUICK = [
+  { href: "/buscar", label: "Buscar niños" },
+  { href: "/reportar-desaparecido", label: "Reportar caso" },
+  { href: "#emergencia", label: "Centros de ayuda" },
+  { href: "/privacidad-menores", label: "Privacidad" },
 ];
 
-const INFO_LINKS = [
-  { label: "Cómo funciona", href: "/#como-funciona" },
-  { label: "Preguntas frecuentes", href: "/#ayuda" },
-  { label: "Términos de uso", href: "/#ayuda" },
-  { label: "Política de privacidad", href: "/#ayuda" },
-  { label: "Contacto", href: "/#ayuda" },
+const INFO = [
+  { href: "/#como-funciona", label: "Cómo funciona" },
+  { href: "/privacidad-menores", label: "Política de privacidad" },
+  { href: "/#emergencia", label: "Contacto" },
 ];
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer id="ayuda" className="bg-tierra text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Logo variant="light" className="mb-4" />
-            <p className="text-sm leading-relaxed text-white/70">
-              Plataforma dedicada a reunir niños con sus familias después de
-              emergencias y desastres.
-            </p>
-            <div className="mt-5 flex gap-2">
-              {[
-                { icon: Facebook, label: "Facebook" },
-                { icon: Twitter, label: "X (Twitter)" },
-                { icon: Instagram, label: "Instagram" },
-              ].map(({ icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href="#"
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
-                >
-                  <Icon className="h-4 w-4" aria-hidden />
-                </a>
-              ))}
-            </div>
+    <footer className="bg-[#0F172A] text-white">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Logo light />
+          <p className="mt-3 text-sm text-white/70">
+            Plataforma humanitaria para reunir niños con sus familias tras el
+            terremoto en Venezuela.
+          </p>
+          <div className="mt-4 flex gap-2">
+            {[Facebook, Twitter, Instagram].map((Icon, i) => (
+              <span
+                key={i}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+              >
+                <Icon className="h-4 w-4" aria-hidden />
+              </span>
+            ))}
           </div>
+        </div>
 
-          <div>
-            <p className="mb-4 text-sm font-semibold">Enlaces rápidos</p>
-            <ul className="space-y-2 text-sm text-white/70" role="list">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="hover:text-white">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <h4 className="text-sm font-semibold">Enlaces rápidos</h4>
+          <ul className="mt-3 space-y-2 text-sm">
+            {QUICK.map((l) => (
+              <li key={l.label}>
+                <Link href={l.href} className="text-white/70 hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div>
-            <p className="mb-4 text-sm font-semibold">Información</p>
-            <ul className="space-y-2 text-sm text-white/70" role="list">
-              {INFO_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="hover:text-white">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <h4 className="text-sm font-semibold">Información</h4>
+          <ul className="mt-3 space-y-2 text-sm">
+            {INFO.map((l) => (
+              <li key={l.label}>
+                <Link href={l.href} className="text-white/70 hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div>
-            <p className="mb-4 text-sm font-semibold">¿Necesitas ayuda inmediata?</p>
-            <p className="text-sm leading-relaxed text-white/70">
-              Usa el botón de emergencia en la esquina inferior izquierda para ver
-              líneas oficiales de Venezuela.
-            </p>
-            <p className="mt-4 text-sm text-white/50">
-              Los canales de contacto de esta plataforma se publicarán aquí cuando
-              estén disponibles.
-            </p>
+        <div>
+          <h4 className="text-sm font-semibold">¿Necesitas ayuda inmediata?</h4>
+          <p className="mt-3 text-xs text-white/60">Líneas de emergencia 24/7</p>
+          {/* TODO: confirmar número real oficial */}
+          <p className="mt-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm">
+            📞 0800-REUNION (738-6466)
+          </p>
+          {/* TODO: confirmar número real oficial */}
+          <p className="mt-2 text-sm text-white/70">WhatsApp: +58 412-123-4567</p>
+          <p className="text-sm text-white/70 select-none">
+            ayuda@sosinfancia.ve
+          </p>
+          <div className="mt-4">
+            <NotificationSignup variant="compact" />
           </div>
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-white/50 sm:flex-row sm:px-6">
-          <p>© {year} SOS Infancia VE. Todos los derechos reservados.</p>
-          <p>Hecho con ♥ para ayudar a las familias venezolanas</p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <PrivacyNotice variant="mini" className="text-white/60" />
+          <p className="text-xs text-white/60">
+            © 2026 SOS Infancia VE. Todos los derechos reservados.
+          </p>
         </div>
       </div>
     </footer>

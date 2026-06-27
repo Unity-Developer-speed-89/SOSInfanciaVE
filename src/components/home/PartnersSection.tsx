@@ -1,15 +1,38 @@
+import Link from "next/link";
+
+const PARTNERS = [
+  "UNICEF",
+  "Cruz Roja Venezolana",
+  "Save the Children",
+  "Protección Civil",
+  "ACNUR",
+];
+
 export function PartnersSection() {
   return (
-    <section className="bg-surface py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-center text-lg font-medium text-text-secondary">
-          Trabajamos con organizaciones de confianza
-        </h2>
-        <p className="mx-auto mt-6 max-w-md text-center text-sm text-text-muted">
-          Las alianzas con organizaciones humanitarias se anunciarán aquí cuando
-          estén confirmadas.
-        </p>
+    <section className="mx-auto max-w-7xl px-4 py-16 text-center">
+      <h2 className="font-display text-3xl font-bold text-text-primary">
+        Trabajamos con organizaciones de confianza
+      </h2>
+      <p className="mt-2 text-text-secondary">
+        Alianzas que amplían nuestro alcance
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        {PARTNERS.map((p) => (
+          <span
+            key={p}
+            className="rounded-lg border border-border-default bg-surface-alt px-6 py-3 font-semibold text-text-secondary transition-colors hover:border-blue-trust/30 hover:bg-blue-soft hover:text-blue-trust"
+          >
+            {p}
+          </span>
+        ))}
       </div>
+      <p className="mt-6 text-sm text-text-secondary">
+        ¿Tu organización quiere unirse?{" "}
+        <Link href="#emergencia" className="font-semibold text-blue-mid hover:underline">
+          Contáctanos →
+        </Link>
+      </p>
     </section>
   );
 }

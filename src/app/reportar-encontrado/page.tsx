@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { FoundForm } from "@/components/forms/FoundForm";
+import { ReportPageClient } from "@/components/forms/ReportPageClient";
+import { PrivacyNotice } from "@/components/ui/PrivacyNotice";
 
 export const metadata: Metadata = {
   title: "Reportar encontrado",
@@ -10,19 +11,22 @@ export const metadata: Metadata = {
 export default function ReportarEncontradoPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
-      <div className="mb-8 accent-line-esperanza pl-4">
-        <p className="text-sm font-semibold uppercase tracking-wide text-esperanza">
+      <div className="mb-8">
+        <p className="text-sm font-semibold uppercase tracking-wide text-green-hope">
           Aviso de hallazgo
         </p>
-        <h1 className="font-display text-section mt-2 font-bold text-tierra">
+        <h1 className="mt-2 font-display text-3xl font-bold text-text-primary">
           Reportar niño encontrado
         </h1>
-        <p className="mt-3 text-base text-sombra">
+        <p className="mt-3 text-base text-text-secondary">
           Gracias por ayudar. Tu aviso puede devolverle la sonrisa a una
-          familia. Solo te tomará unos minutos.
+          familia.
         </p>
       </div>
-      <FoundForm />
+
+      <PrivacyNotice className="mb-6" />
+
+      <ReportPageClient type="encontrado" label="🟢 Iniciar reporte" />
     </div>
   );
 }

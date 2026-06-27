@@ -1,42 +1,30 @@
+import type { CaseStatus } from "@/types";
 import { cn } from "@/lib/utils";
 
-export type DisplayStatus = "buscando" | "encontrado" | "reunificado" | "buscado";
-
-const config: Record<
-  DisplayStatus,
-  { label: string; className: string }
-> = {
-  buscando: {
-    label: "👤 Buscando",
-    className: "bg-urgencia-light text-urgencia",
-  },
-  buscado: {
-    label: "👤 Buscando",
-    className: "bg-urgencia-light text-urgencia",
-  },
+const CONFIG: Record<CaseStatus, { label: string; className: string }> = {
+  buscado: { label: "🔴 Buscado", className: "bg-red-light text-red-alert" },
   encontrado: {
-    label: "✓ Encontrado",
-    className: "bg-esperanza-light text-esperanza",
+    label: "🟢 Encontrado",
+    className: "bg-green-light text-green-hope",
   },
   reunificado: {
     label: "🏠 Reunificado",
-    className: "bg-cielo-light text-cielo",
+    className: "bg-blue-light text-blue-trust",
   },
 };
 
 interface StatusBadgeProps {
-  status: DisplayStatus;
+  status: CaseStatus;
   className?: string;
 }
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
-  const { label, className: statusClass } = config[status];
-
+  const { label, className: cls } = CONFIG[status];
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
-        statusClass,
+        cls,
         className
       )}
     >

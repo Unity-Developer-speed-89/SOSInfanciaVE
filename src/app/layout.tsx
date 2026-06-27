@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { ModeProvider } from "@/context/ModeContext";
 import { Topbar } from "@/components/layout/Topbar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { EmergencyPanel } from "@/components/ui/EmergencyPanel";
 import "./globals.css";
 
 const inter = Inter({
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#C0392B",
+  themeColor: "#1E3A8A",
 };
 
 export default function RootLayout({
@@ -67,23 +67,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${inter.variable} ${fraunces.variable}`}>
-      <body className="font-body bg-arena text-text-primary antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-urgencia focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:shadow-lg"
-        >
-          Saltar al contenido principal
-        </a>
+      <body className="bg-surface-page text-text-primary antialiased">
+        <ModeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-red-alert focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:shadow-lg"
+          >
+            Saltar al contenido principal
+          </a>
 
-        <header className="sticky top-0 z-50">
-          <Topbar />
-          <Navbar />
-        </header>
+          <header className="sticky top-0 z-50">
+            <Topbar />
+            <Navbar />
+          </header>
 
-        <main id="main-content">{children}</main>
+          <main id="main-content">{children}</main>
 
-        <Footer />
-        <EmergencyPanel />
+          <Footer />
+        </ModeProvider>
       </body>
     </html>
   );
