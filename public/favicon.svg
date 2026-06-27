@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path d="M16 28s-1.5-1.2-3.8-3.1C7.2 21 2 16.8 2 11.5 
+           2 7.4 5.4 4 9.5 4c2.1 0 4.2 1 5.5 2.5 
+           C16.3 5 18.4 4 20.5 4 24.6 4 28 7.4 28 11.5 
+           c0 5.3-5.2 9.5-10.2 13.4C15.5 26.8 16 28 16 28z" 
+        fill="#C0392B"/>
+  <text x="16" y="17" font-family="Arial" font-size="8" 
+        font-weight="900" fill="white" text-anchor="middle">SOS</text>
+</svg>

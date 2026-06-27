@@ -74,7 +74,7 @@ export function CaseCard({ caso, className, href }: CaseCardProps) {
             <h3 className="font-display text-base font-bold text-tierra sm:text-lg">
               {caso.nombre}
             </h3>
-            <StatusBadge estado={caso.estado} />
+            <StatusBadge status={caso.estado} />
           </div>
 
           <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-sombra">

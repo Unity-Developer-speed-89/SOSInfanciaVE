@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { AlertBanner } from "@/components/ui/AlertBanner";
+import { Topbar } from "@/components/layout/Topbar";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { EmergencyPanel } from "@/components/ui/EmergencyPanel";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -22,21 +22,42 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "SOS Infancia Venezuela — Reunificación familiar",
+    default: "SOS Infancia Venezuela — Reunificación Familiar",
     template: "%s | SOS Infancia VE",
   },
   description:
-    "Plataforma humanitaria de emergencia para reunificar familias separadas por el terremoto en Venezuela. Reporta, busca y ayuda.",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
-  },
+    "Plataforma humanitaria para reunir niños con sus familias tras el terremoto en Venezuela. Reporta desaparecidos, busca encontrados, pide ayuda.",
+  keywords: [
+    "Venezuela",
+    "terremoto",
+    "niños desaparecidos",
+    "reunificación familiar",
+    "protección infantil",
+  ],
+  authors: [{ name: "SOS Infancia VE" }],
+  creator: "SOS Infancia VE",
   openGraph: {
+    title: "SOS Infancia Venezuela",
+    description: "Reunimos familias separadas por el terremoto",
+    url: "https://sosinfancia.ve",
     siteName: "SOS Infancia Venezuela",
     locale: "es_VE",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "SOS Infancia Venezuela",
+    description: "Reunimos familias separadas por el terremoto",
+  },
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#C0392B",
 };
 
 export default function RootLayout({
@@ -46,7 +67,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${inter.variable} ${fraunces.variable}`}>
-      <body className="font-body bg-arena text-tierra antialiased">
+      <body className="font-body bg-arena text-text-primary antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-urgencia focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:shadow-lg"
@@ -54,8 +75,10 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
 
-        <AlertBanner />
-        <Navbar />
+        <header className="sticky top-0 z-50">
+          <Topbar />
+          <Navbar />
+        </header>
 
         <main id="main-content">{children}</main>
 

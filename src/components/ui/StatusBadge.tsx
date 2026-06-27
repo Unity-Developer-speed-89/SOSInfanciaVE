@@ -1,45 +1,45 @@
-import type { CaseStatus } from "@/types";
-import { AlertCircle, CheckCircle2, HeartHandshake } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+export type DisplayStatus = "buscando" | "encontrado" | "reunificado" | "buscado";
+
 const config: Record<
-  CaseStatus,
-  { label: string; icon: typeof AlertCircle; className: string }
+  DisplayStatus,
+  { label: string; className: string }
 > = {
+  buscando: {
+    label: "👤 Buscando",
+    className: "bg-urgencia-light text-urgencia",
+  },
   buscado: {
-    label: "BUSCADO",
-    icon: AlertCircle,
-    className: "bg-urgencia/10 text-urgencia border-urgencia/30",
+    label: "👤 Buscando",
+    className: "bg-urgencia-light text-urgencia",
   },
   encontrado: {
-    label: "ENCONTRADO",
-    icon: CheckCircle2,
-    className: "bg-esperanza/10 text-esperanza border-esperanza/30",
+    label: "✓ Encontrado",
+    className: "bg-esperanza-light text-esperanza",
   },
   reunificado: {
-    label: "REUNIFICADO",
-    icon: HeartHandshake,
-    className: "bg-cielo/10 text-cielo border-cielo/30",
+    label: "🏠 Reunificado",
+    className: "bg-cielo-light text-cielo",
   },
 };
 
 interface StatusBadgeProps {
-  estado: CaseStatus;
+  status: DisplayStatus;
   className?: string;
 }
 
-export function StatusBadge({ estado, className }: StatusBadgeProps) {
-  const { label, icon: Icon, className: statusClass } = config[estado];
+export function StatusBadge({ status, className }: StatusBadgeProps) {
+  const { label, className: statusClass } = config[status];
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide",
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
         statusClass,
         className
       )}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
       {label}
     </span>
   );
