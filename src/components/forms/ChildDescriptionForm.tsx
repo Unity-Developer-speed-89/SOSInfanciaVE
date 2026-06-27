@@ -2,6 +2,7 @@
 
 // PROTECCIÓN INFANTIL: Sistema de identificación sin fotos.
 import { useState } from "react";
+import { Sparkles } from "lucide-react";
 import type {
   CabelloColor,
   CabelloLargo,
@@ -13,6 +14,7 @@ import type {
 } from "@/types";
 import { EMPTY_PHYSICAL } from "@/types";
 import { SKIN_TONES } from "@/lib/case-utils";
+import { generateDescriptionFromInputs } from "@/lib/ai-simulated";
 import { cn } from "@/lib/utils";
 
 const COLORS = [
@@ -78,11 +80,16 @@ export function ChildDescriptionForm({
   compact = false,
 }: ChildDescriptionFormProps) {
   const [desc, setDesc] = useState<PhysicalDescription>(EMPTY_PHYSICAL);
+  const [aiDescription, setAiDescription] = useState("");
 
   const update = (patch: Partial<PhysicalDescription>) => {
     const next = { ...desc, ...patch };
     setDesc(next);
     onChange(next);
+  };
+
+  const handleGenerateDescription = () => {
+    setAiDescription(generateDescriptionFromInputs(desc));
   };
 
   const generos: { v: CaseGender; l: string }[] = [
@@ -102,6 +109,19 @@ export function ChildDescriptionForm({
             Esta información ayuda a identificarlo. No publicamos fotos para
             proteger su privacidad.
           </p>
+          <button
+            type="button"
+            onClick={handleGenerateDescription}
+            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-blue-trust/30 bg-blue-soft px-3 py-1.5 text-xs font-semibold text-blue-trust transition-colors hover:bg-blue-light"
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            Generar descripción automática (simulada)
+          </button>
+          {aiDescription && (
+            <p className="mt-2 rounded-lg bg-surface-alt p-2 text-xs text-text-secondary">
+              {aiDescription}
+            </p>
+          )}
         </div>
       )}
 

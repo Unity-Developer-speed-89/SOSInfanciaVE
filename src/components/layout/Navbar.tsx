@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/buscar", label: "Buscar" },
   { href: "/reportar-desaparecido", label: "Reportar" },
   { href: "/mapa", label: "Mapa" },
+  { href: "/dashboard", label: "Coordinación" },
   { href: "/privacidad-menores", label: "Privacidad" },
 ];
 

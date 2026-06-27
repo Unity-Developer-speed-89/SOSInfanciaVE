@@ -2,6 +2,33 @@ export type CaseStatus = "buscado" | "encontrado" | "reunificado";
 export type CaseGender = "niño" | "niña" | "no_especificado";
 export type AppMode = "adult" | "child";
 
+/** Estado de confianza del reportante (mock hasta conectar auth real). */
+export type UserVerificationStatus = "VERIFIED" | "UNVERIFIED";
+
+/** Prioridad operativa del caso en emergencia. */
+export type CasePriority = "CRITICAL" | "HIGH" | "MEDIUM";
+
+/** Ciclo de vida administrativo del caso. */
+export type CaseLifecycle =
+  | "ACTIVE"
+  | "UNDER_INVESTIGATION"
+  | "RESOLVED"
+  | "ARCHIVED";
+
+export type TimelineEventType =
+  | "reported"
+  | "last_seen"
+  | "update"
+  | "resolved";
+
+export interface CaseTimelineEvent {
+  id: string;
+  type: TimelineEventType;
+  label: string;
+  fecha: Date;
+  nota?: string;
+}
+
 export type Estatura = "muy_pequeno" | "pequeno" | "mediano" | "alto";
 export type Complexion = "delgado" | "normal" | "robusto";
 export type CabelloColor =
@@ -52,11 +79,37 @@ export interface Case {
   reportadoPor: string;
   telefonoContacto: string;
   verificado: boolean;
+  /** Estado de confianza del reportante. */
+  reporterStatus?: UserVerificationStatus;
+  /** Prioridad para ordenamiento en emergencia. */
+  prioridad?: CasePriority;
+  /** Ciclo de vida administrativo. */
+  cicloVida?: CaseLifecycle;
+  /** Última vez visto (para contador en vivo). */
+  ultimaVezVisto?: Date;
+  /** Línea de tiempo del caso. */
+  timeline?: CaseTimelineEvent[];
+  /** Contador visual de reportes de información falsa. */
+  reportesFalsos?: number;
   lat?: number;
   lng?: number;
+  /** Puntos para simular ruta de última ubicación en mapa. */
+  rutaUltimaUbicacion?: Array<{ lat: number; lng: number }>;
   photoValidation?: PhotoValidation;
   // fotoUrl NUNCA expuesta en API pública.
   // Solo accesible via /api/cases/[id]/photo con auth de coordinador.
+}
+
+/** Borrador del reporte rápido (localStorage). */
+export interface QuickReportDraft {
+  step: number;
+  reportType: QuickReportType;
+  location: string;
+  geoOk: boolean;
+  reporter: Reporter;
+  extra: string;
+  eventAt: string;
+  savedAt: string;
 }
 
 export interface Reporter {

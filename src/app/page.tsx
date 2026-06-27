@@ -9,7 +9,7 @@ import { EmergencyContactsSection } from "@/components/home/EmergencyContactsSec
 import { PartnersSection } from "@/components/home/PartnersSection";
 import { NotificationSignup } from "@/components/ui/NotificationSignup";
 import { FloatingActionButton } from "@/components/ui/FloatingActionButton";
-import { CASES } from "@/lib/cases";
+import { getSortedCases } from "@/lib/cases";
 
 export default function HomePage() {
   return (
@@ -17,7 +17,7 @@ export default function HomePage() {
       <HeroSection />
       <QuickActionsSection />
       <StatsSection />
-      <RecentCasesSection cases={CASES} />
+      <RecentCasesSection cases={getSortedCases()} />
       <ChildHelpBanner />
       <HowItWorksSection />
       <SafetyTipsSection />

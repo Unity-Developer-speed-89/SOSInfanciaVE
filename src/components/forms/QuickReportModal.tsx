@@ -1,7 +1,7 @@
 "use client";
 
 // TODO: conectar a endpoint POST /api/cases
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronDown,
   Loader2,
@@ -16,6 +16,8 @@ import type {
 import { FacePhotoUpload } from "@/components/forms/FacePhotoUpload";
 import { ChildDescriptionForm } from "@/components/forms/ChildDescriptionForm";
 import { Toast, type ToastType } from "@/components/ui/Toast";
+import { useReportDraft } from "@/hooks/useReportDraft";
+import { maskZone } from "@/lib/zone-utils";
 import { cn } from "@/lib/utils";
 
 type Status = "form" | "loading" | "success" | "error";
@@ -32,30 +34,70 @@ function formatPhoneVE(value: string): string {
 interface QuickReportModalProps {
   type: QuickReportType;
   onClose: () => void;
+  prefillZona?: string;
+  relatedCaseName?: string;
 }
 
-export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
+export function QuickReportModal({
+  type,
+  onClose,
+  prefillZona,
+  relatedCaseName,
+}: QuickReportModalProps) {
+  const { loadDraft, saveDraft, clearDraft } = useReportDraft();
   const [step, setStep] = useState(1);
   const [reportType, setReportType] = useState<QuickReportType>(type);
   const [status, setStatus] = useState<Status>("form");
   const [toast, setToast] = useState<{ msg: string; type: ToastType } | null>(
     null
   );
+  const [draftRestored, setDraftRestored] = useState(false);
 
   const [photoExpanded, setPhotoExpanded] = useState(false);
   const [, setPhoto] = useState<File | null>(null);
   const [, setDesc] = useState<Partial<PhysicalDescription>>({});
 
-  const [location, setLocation] = useState("");
+  const [location, setLocation] = useState(prefillZona ?? "");
   const [geoOk, setGeoOk] = useState(false);
+  const [eventAt] = useState(() => new Date().toISOString());
 
   const [reporter, setReporter] = useState<Reporter>({
     nombre: "",
     telefono: "",
     relacion: "",
   });
-  const [extra, setExtra] = useState("");
+  const [extra, setExtra] = useState(
+    relatedCaseName ? `Información sobre caso de ${relatedCaseName}` : ""
+  );
   const [accepted, setAccepted] = useState(false);
+
+  // Restaurar borrador guardado automáticamente
+  useEffect(() => {
+    const draft = loadDraft();
+    if (!draft) return;
+    setStep(draft.step);
+    setReportType(draft.reportType);
+    setLocation(draft.location || prefillZona || "");
+    setGeoOk(draft.geoOk);
+    setReporter(draft.reporter);
+    setExtra(draft.extra);
+    setDraftRestored(true);
+  }, [loadDraft, prefillZona]);
+
+  // Guardado automático en localStorage
+  useEffect(() => {
+    if (status !== "form") return;
+    saveDraft({
+      step,
+      reportType,
+      location,
+      geoOk,
+      reporter,
+      extra,
+      eventAt,
+      savedAt: new Date().toISOString(),
+    });
+  }, [step, reportType, location, geoOk, reporter, extra, eventAt, status, saveDraft]);
 
   const accent = reportType === "encontrado" ? "green-hope" : "red-alert";
 
@@ -69,7 +111,7 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
     navigator.geolocation.getCurrentPosition(
       () => {
         setGeoOk(true);
-        setLocation("Ubicación aproximada obtenida");
+        setLocation(maskZone("Ubicación aproximada obtenida"));
       },
       () => showToast("No pudimos obtener tu ubicación. Escríbela abajo.", "error")
     );
@@ -83,7 +125,9 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
     setStatus("loading");
     // TODO: conectar a POST /api/cases
     await new Promise((r) => setTimeout(r, 1500));
+    clearDraft();
     setStatus("success");
+    showToast("¡Gracias! Tu ayuda puede reunir a una familia.", "success");
   };
 
   const canNext =
@@ -138,6 +182,7 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
             </div>
             <p className="mt-2 text-center text-xs text-text-muted">
               Paso {step} de 4 · ⏱ ~30 segundos
+              {draftRestored && " · Borrador recuperado"}
             </p>
           </div>
         )}
@@ -146,7 +191,7 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
           {status === "loading" && (
             <div className="flex flex-col items-center gap-3 py-12 text-text-secondary">
               <Loader2 className="h-8 w-8 animate-spin text-blue-trust" aria-hidden />
-              Enviando...
+              Estamos enviando tu ayuda...
             </div>
           )}
 
@@ -154,11 +199,11 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <div className="animate-scale-in text-6xl">✅</div>
               <h3 className="text-xl font-semibold text-text-primary">
-                Reporte enviado
+                ¡Gracias por ayudar!
               </h3>
               <p className="text-sm text-text-secondary">
-                Tu número de caso estará disponible cuando conectemos la base de
-                datos.
+                Recibimos tu reporte. Cuando conectemos la base de datos,
+                tendrás un número de caso para compartir.
               </p>
               <a
                 href="https://wa.me/?text=⚠️ Ayuda a encontrar a un niño. SOS Infancia VE."
@@ -284,6 +329,10 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
               <h3 className="text-lg font-semibold text-text-primary">
                 ¿Dónde fue?
               </h3>
+              <p className="text-xs text-text-muted">
+                Fecha y hora del evento:{" "}
+                {new Date(eventAt).toLocaleString("es-VE")}
+              </p>
               <button
                 type="button"
                 onClick={getLocation}
@@ -299,7 +348,7 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
               <input
                 type="text"
                 value={location}
-                onChange={(e) => setLocation(e.target.value)}
+                onChange={(e) => setLocation(maskZone(e.target.value))}
                 placeholder="Ej: Petare, Caracas"
                 className="w-full rounded-lg border border-border-default bg-white px-3 py-2 text-sm"
               />
@@ -392,7 +441,7 @@ export function QuickReportModal({ type, onClose }: QuickReportModalProps) {
                 className="btn-primary w-full"
                 style={{ background: `var(--${accent})` }}
               >
-                Enviar reporte
+                Ayudar a encontrar
               </button>
             )}
           </div>

@@ -326,3 +326,39 @@
 .animate-bounce-soft {
   animation: bounce-soft 2s ease-in-out infinite;
 }
+
+/* ── Accesibilidad ── */
+.a11y-high-contrast {
+  --surface-page: #000000;
+  --surface-card: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e5;
+  --text-muted: #a3a3a3;
+  --border-default: #ffffff;
+  --border-strong: #ffffff;
+  --blue-trust: #60a5fa;
+  --red-alert: #f87171;
+  --green-hope: #4ade80;
+}
+
+.a11y-high-contrast body,
+.a11y-high-contrast .bg-surface-card {
+  background-color: var(--surface-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.a11y-text-large {
+  font-size: 112.5%;
+}
+
+.a11y-text-large body {
+  font-size: 1.125rem;
+}
+
+.a11y-text-xlarge {
+  font-size: 125%;
+}
+
+.a11y-text-xlarge body {
+  font-size: 1.25rem;
+}

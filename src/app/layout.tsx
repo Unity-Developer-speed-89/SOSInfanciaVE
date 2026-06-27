@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { ModeProvider } from "@/context/ModeContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { A11yProvider } from "@/context/A11yContext";
 import { Topbar } from "@/components/layout/Topbar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { AccessibilityToolbar } from "@/components/ui/AccessibilityToolbar";
 import "./globals.css";
 
 const inter = Inter({
@@ -69,21 +72,26 @@ export default function RootLayout({
     <html lang="es" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="bg-surface-page text-text-primary antialiased">
         <ModeProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-red-alert focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:shadow-lg"
-          >
-            Saltar al contenido principal
-          </a>
+          <AuthProvider>
+            <A11yProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-red-alert focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:shadow-lg"
+              >
+                Saltar al contenido principal
+              </a>
 
-          <header className="sticky top-0 z-50">
-            <Topbar />
-            <Navbar />
-          </header>
+              <header className="sticky top-0 z-50">
+                <Topbar />
+                <Navbar />
+              </header>
 
-          <main id="main-content">{children}</main>
+              <main id="main-content">{children}</main>
 
-          <Footer />
+              <Footer />
+              <AccessibilityToolbar />
+            </A11yProvider>
+          </AuthProvider>
         </ModeProvider>
       </body>
     </html>

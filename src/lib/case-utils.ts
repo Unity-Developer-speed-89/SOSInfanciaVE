@@ -1,7 +1,18 @@
-import type { Case, CaseFilters } from "@/types";
+import type {
+  Case,
+  CaseFilters,
+  CaseLifecycle,
+  CaseTimelineEvent,
+  UserVerificationStatus,
+} from "@/types";
+import { maskZone } from "@/lib/zone-utils";
+import { sortCasesByPriority } from "@/lib/priority-utils";
+
+export { sortCasesByPriority } from "@/lib/priority-utils";
+export { maskZone } from "@/lib/zone-utils";
 
 export function filterCases(cases: Case[], filters: CaseFilters): Case[] {
-  return cases.filter((c) => {
+  const filtered = cases.filter((c) => {
     if (
       filters.nombre &&
       !c.nombre.toLowerCase().includes(filters.nombre.toLowerCase())
@@ -37,6 +48,7 @@ export function filterCases(cases: Case[], filters: CaseFilters): Case[] {
     }
     return true;
   });
+  return sortCasesByPriority(filtered);
 }
 
 export function formatCaseDate(date: Date): string {
@@ -104,3 +116,63 @@ export function getDescriptionChips(caso: Case, max = 3): string[] {
 }
 
 export const SKIN_TONES = ["#FDDBB4", "#EDB98A", "#D08B5B", "#AE5D29", "#694D3D"];
+
+export const LIFECYCLE_CONFIG: Record<
+  CaseLifecycle,
+  { label: string; className: string }
+> = {
+  ACTIVE: { label: "🟢 Activo", className: "bg-green-light text-green-hope" },
+  UNDER_INVESTIGATION: {
+    label: "🔍 En investigación",
+    className: "bg-blue-light text-blue-trust",
+  },
+  RESOLVED: {
+    label: "✅ Resuelto",
+    className: "bg-surface-alt text-text-secondary",
+  },
+  ARCHIVED: {
+    label: "📁 Archivado",
+    className: "bg-surface-alt text-text-muted",
+  },
+};
+
+export function getReporterStatus(caso: Case): UserVerificationStatus {
+  if (caso.reporterStatus) return caso.reporterStatus;
+  return caso.verificado ? "VERIFIED" : "UNVERIFIED";
+}
+
+export function getCaseLifecycle(caso: Case): CaseLifecycle {
+  if (caso.cicloVida) return caso.cicloVida;
+  if (caso.estado === "reunificado") return "RESOLVED";
+  if (caso.estado === "encontrado") return "UNDER_INVESTIGATION";
+  return "ACTIVE";
+}
+
+/** Fecha base para contador en vivo (última vez visto o reporte). */
+export function getMissingSinceDate(caso: Case): Date {
+  return caso.ultimaVezVisto ?? caso.fechaReporte;
+}
+
+/** Construye timeline por defecto si el caso no trae eventos. */
+export function buildDefaultTimeline(caso: Case): CaseTimelineEvent[] {
+  if (caso.timeline?.length) return caso.timeline;
+  const events: CaseTimelineEvent[] = [
+    {
+      id: `${caso.id}-reported`,
+      type: "reported",
+      label: "Reportado",
+      fecha: caso.fechaReporte,
+      nota: `Por ${caso.reportadoPor}`,
+    },
+  ];
+  if (caso.ultimaVezVisto) {
+    events.push({
+      id: `${caso.id}-last-seen`,
+      type: "last_seen",
+      label: "Última vez visto",
+      fecha: caso.ultimaVezVisto,
+      nota: maskZone(caso.zona),
+    });
+  }
+  return events;
+}

@@ -2,7 +2,7 @@
 
 import { SmartSearch } from "@/components/search/SmartSearch";
 import { NotificationSignup } from "@/components/ui/NotificationSignup";
-import { CASES } from "@/lib/cases";
+import { getSortedCases } from "@/lib/cases";
 
 export default function BuscarPage() {
   return (
@@ -17,7 +17,7 @@ export default function BuscarPage() {
         </p>
       </div>
 
-      <SmartSearch cases={CASES} />
+      <SmartSearch cases={getSortedCases()} />
 
       <div className="mt-12">
         <NotificationSignup variant="full" />

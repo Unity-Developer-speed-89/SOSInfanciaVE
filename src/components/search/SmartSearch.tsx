@@ -6,6 +6,7 @@ import { ChevronDown, Search, SearchX } from "lucide-react";
 import type { Case, CaseStatus } from "@/types";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { CaseCardSkeleton } from "@/components/ui/CaseCardSkeleton";
+import { sortCasesByPriority } from "@/lib/case-utils";
 import { cn } from "@/lib/utils";
 
 const PLACEHOLDERS = [
@@ -53,7 +54,7 @@ export function SmartSearch({ cases = [] }: SmartSearchProps) {
     }
   };
 
-  const results = cases.filter((c) => {
+  const results = sortCasesByPriority(cases).filter((c) => {
     if (
       query &&
       !`${c.nombre} ${c.zona}`.toLowerCase().includes(query.toLowerCase())
